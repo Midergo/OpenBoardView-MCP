@@ -1,0 +1,217 @@
+OpenBoardView Library - MCP V1.32
+=================================
+Version: MCP V1.32
+Program version: 10.1.32
+Date: 2026-12-30
+Source: OpenBoardView-Library\ (base MCP V1.31 + menu contextual unificado)
+EXE: openboardview.exe, bin\openboardview.exe, release_build\src\openboardview\openboardview.exe
+     (x64 Release, MSYS2 UCRT64 GCC 16.2.0)
+EXE size: 14795297 bytes
+EXE SHA-256: 4D851BFAD1A61A0D74AFCEF532306E1BB08D87C4D7447AC7BE4B11E3D5E48D38
+
+Changed in MCP V1.32:
+- BoardView.cpp: menu contextual unificado. El clic derecho en una zona no
+  solapada abre el mismo menu contextual con la unica opcion Anotaciones /
+  Annotations; en una zona solapada muestra Anotaciones / Annotations + el
+  separador y la seccion Huellas compartidas / Shared footprint con la lista de
+  componentes. Preparado para agregar futuras opciones al menu contextual en un
+  solo lugar.
+- Version del programa actualizada a 10.1.32 (CMakeLists.txt -> OBV_VERSION /
+  OBV_BUILD; McpServer server_info.version = "10.1.32").
+
+Included from MCP V1.31:
+- FindOverlappingPartsAt detecta el clic derecho contra el rectangulo real del
+  contorno (part->outline[0..3]) en lugar de omin/omax.
+
+Included from MCP V1.30:
+- FindOverlappingPartsAt prioriza como ancla un componente con has_overlap == true
+  (el de menor area bajo el cursor) recorriendo todos los visibles bajo el clic
+  con los mismos omin/omax que la marca ambar.
+
+Included from MCP V1.29:
+- Apartado About con "(Fork modificado)" / "(Modified Fork)", resumen de cambios,
+  enlace al proyecto original y licencia; version mostrada 10.1.29; About con
+  licencia MIT y fecha de compilacion localizadas en espanol (en ingles todo
+  permanece en ingles).
+
+Included from MCP V1.28:
+- Nueva barra de pestanas tipo pildora, candado vectorial
+  (DrawPadlockIcon), iconos de cerrar/anadir, boton Comparar con acento azul y
+  bordes oscuros mas finos (opacidad 0.70 -> 0.42).
+
+Included from MCP V1.27:
+- Solapamiento geometrico en coordenadas de placa (Component::has_overlap,
+  calculo unico con any_outline_computed, sin had_overlap y marca ambar anclada
+  al vertice real del contorno recortada al 50%).
+
+Included from MCP V1.26:
+- BoardView.cpp: el triangulo ambar solo se dibuja con solapamiento real
+  (still_overlaps) y se ancla a un vertice real del contorno (a, b, c, d).
+
+Included from MCP V1.25:
+- McpBridge.cpp: self_pins deduplicado; sin auto-vecinos duplicados; other_net
+  tolerante a pines duplicados en pasivos de 2 etiquetas de pin unicas.
+
+Included from MCP V1.24:
+- search_library y open_library_board (busqueda/navegacion y apertura de tableros
+  de la biblioteca via MCP) y despertar automatico del bucle principal
+  (main_opengl.cpp) cuando hay acciones MCP pendientes.
+
+Included from MCP V1.23:
+- DrawMcpHighlights fija kChannelAnnotations; proteccion contra net == nullptr en
+  DrawPartTooltips; deduplicacion de refdes/name en SetHighlights; limpieza de
+  m_openOverlapPopup y m_contextOverlapParts al cambiar/cerrar pestana.
+
+Included from MCP V1.22:
+- BoardView.cpp (DrawPartTooltips): cuando el cursor esta sobre dos o mas
+  componentes superpuestos, el tooltip nativo muestra "Huellas compartidas"
+  (Shared footprint) en el mismo color ambar que el triangulo de la esquina.
+
+Included from MCP V1.21:
+- Retirada la vista previa al pasar el raton sobre las referencias del menu
+  contextual y encabezado actualizado a "Huellas compartidas" (Shared footprint).
+
+Included from MCP V1.20:
+- Smoke test MCP ampliado (tests/mcp/mcp_smoke_test.py): verifica en tools/list
+  todas las herramientas nuevas (get_part_neighborhood, get_parts_batch,
+  get_nets_batch, focus_part, focus_net, highlight_elements, clear_highlights) y
+  ejecuta comprobaciones funcionales para get_part_neighborhood, get_parts_batch,
+  get_nets_batch, highlight_elements (incluyendo not_found) y clear_highlights.
+- Indices O(1) en McpBridge (McpBridge.h / McpBridge.cpp): nuevos
+  part_index_by_lower_refdes_ y net_index_by_lower_name_ para busquedas
+  instantaneas en GetPart, GetNet, GetPin, GetPartNeighborhood, RequestFocus y
+  SetHighlights.
+- ColorScheme.cpp: partTextColor nitido por defecto en modo oscuro actualizado a
+  0xd0d6e0e6 (#D0D6E0E6).
+- Vista previa hover en Referencias superpuestas (retirada en V1.21).
+
+Included from MCP V1.19:
+- Reordenacion del menu contextual: Anotaciones primero y, debajo tras un
+  separador, la lista de referencias superpuestas.
+
+Included from MCP V1.18:
+- ##OverlapContextMenu como ImGui::BeginPopupModal sin barra de titulo
+  (NoTitleBar | AlwaysAutoResize | NoMove), posicionado en m_showContextMenuPos,
+  con cierre al elegir referencia, Escape o clic fuera, y apertura del modal de
+  Annotations en el mismo ambito.
+
+Included from MCP V1.17:
+- El popup ##OverlapContextMenu se movio de ImGui::BeginMainMenuBar() a
+  BoardView::ContextMenu() (fuera del menu bar, junto a Annotations).
+
+Included from MCP V1.16:
+
+Included from MCP V1.16:
+- BoardView.h / BoardView.cpp: la lista de Referencias superpuestas se integra en
+  el menu contextual del clic derecho: sobre un elemento con marca de
+  superposicion abre el menu en el cursor con la lista para elegir cualquiera en
+  un clic y un separador con Anotaciones debajo; sobre un elemento normal abre
+  Anotaciones directamente. BoardElementIsVisible() pasa a const.
+
+Included from MCP V1.15:
+- Ventana flotante "Referencias superpuestas" (sustituida en V1.16 por el menu
+  contextual) y traduccion "Overlapping parts" -> "Referencias superpuestas".
+
+Included from MCP V1.14:
+- Combinacion de apilado y anclaje para referencias co-localizadas dentro del
+  encapsulado: si hay espacio vertical dentro del encapsulado (J1950/MJ1950) la
+  segunda referencia se apila sin salirse de [miny, maxy]; si no cabe
+  (J1001/MJ1001) queda anclada en el centro (la seleccionada tapa limpiamente a
+  la otra con fondo opaco; sin seleccion, se oculta la segunda); triangulo ambar
+  de aviso en la esquina.
+
+Included from MCP V1.13:
+- Referencias siempre centradas dentro de su encapsulado, dibujo de una sola
+  referencia sin seleccion en caso de solapamiento, fondo opaco
+  (partHighlightedFillColor) para la seleccionada y triangulo ambar de aviso.
+
+Included from MCP V1.12:
+- BoardView.cpp: deteccion real de colision de rectangulos de texto en pantalla
+  con desplazamiento vertical hasta quedar libre (resuelve pares como MJ1000/J1000
+  y MJ1001/J1001).
+
+Included from MCP V1.11:
+- BoardView.cpp (DrawParts): apilado automatico de etiquetas co-localizadas, con
+  coste O(1) por componente.
+- BoardView.cpp (DrawParts): atenuacion de componentes NOASSEMBLED en archivos
+  GenCAD (BRDPartPopulation::NoAssembled): su texto de referencia se dibuja al
+  45% de opacidad para distinguirlos visualmente de los montados.
+
+Included from MCP V1.10:
+- BoardView.h / BoardView.cpp: nueva casilla [AI] (en espanol [IA]) junto a
+  [Image] en la barra superior, controlada por m_showMcpHighlights = true.
+  DrawMcpHighlights() respeta el filtro: al desmarcarla se ocultan los resaltados
+  de IA sin borrarlos y al volver a marcarla reaparecen tal cual estaban.
+- I18n.cpp: traduccion de "AI" a "IA".
+
+Included from MCP V1.9:
+- ColorScheme.cpp: modernizacion del estilo visual de la interfaz sin tocar
+  funcionalidad ni los colores del tablero del usuario:
+  * Geometria y espaciado modernos en ambos temas: esquinas redondeadas sutiles
+    (5-6 px en ventanas, botones, inputs, popups, pestanas y scrollbars), bordes
+    finos de 1 px y mayor padding/spacing.
+  * Tema oscuro grafito moderno (reemplaza el morado/rojo antiguo): superficies
+    en grafito profundo (#1C1E24 / #17191F), barra de menu y titulos sobrios,
+    bordes suaves; botones, controles, cabeceras, tablas y pestanas con acento
+    azul tecnico limpio y filas alternadas legibles.
+
+Included from MCP V1.8:
+- McpBridge: los componentes dummy (component_type == "dummy" o refdes == "...")
+  se excluyen antes de calcular alternates, evitando que aparezcan como falsos
+  overlap_candidate.
+
+Included from MCP V1.7:
+- BoardView / I18n: nueva accion de menu View -> Limpiar resaltados de IA
+  (Clear AI highlights), habilitada automaticamente cuando hay resaltados de IA
+  activos.
+- McpTools: highlight_elements acepta focus_first: true para centrar
+  automaticamente la vista en el primer componente (o net) resaltado.
+- BoardView: DrawMcpHighlights() detecta colisiones entre etiquetas flotantes
+  refdes · label y las desplaza verticalmente para evitar solapamientos.
+- Documentacion: skills de Antigravity y OpenCode actualizadas con
+  highlight_elements (paleta de colores, limites y focus_first) y
+  clear_highlights.
+
+Included from MCP V1.6:
+- Capa de resaltado para verificacion de hipotesis de IA/MCP con paleta propia de
+  alto contraste por rol, independiente de la seleccion del usuario (blanco/rojo
+  para componentes; verde/azul/gris para pines y nets):
+  target = cian electrico; power = ambar/dorado; control = magenta;
+  signal = lima; fault = coral/rosa intenso; info = lavanda.
+- McpBridge: limite limpio y renovacion por hipotesis de hasta 6 componentes y
+  4 nets simultaneos (kMaxHighlightParts = 6, kMaxHighlightNets = 4). Cada llamada
+  a highlight_elements reemplaza el lote anterior y clear_highlights borra todo
+  sin tocar la seleccion del usuario; los resaltados se limpian automaticamente
+  al cambiar de tablero.
+- McpTools: herramientas highlight_elements
+  (parts: [{refdes, role?, label?}], nets: [{name, role?, label?}]) y
+  clear_highlights.
+- BoardView: renderizado dedicado de resaltados. Componentes: recuadro con
+  relleno suave, borde del color del rol y etiqueta flotante (refdes · label);
+  si el componente esta en la cara opuesta se dibuja atenuado con [TOP] o [BOT].
+  Nets: anillos exteriores destacados alrededor de pines conectados en la cara
+  activa. Repintado inmediato mediante ConsumeHighlightsDirty() ->
+  m_needsRedraw = true sin mover el raton.
+
+Included from MCP V1.5:
+- BoardLibrary: removing a library folder cancels any in-progress scan.
+- LibraryPanel: UTF-8-safe left ellipsis (no broken multibyte boundary) and cached
+  folder-existence checks (every 3 s) instead of filesystem probing each frame.
+- McpServer: safer HTTP header/Content-Length parsing (raw value preservation for
+  Authorization/Expect, strict numeric Content-Length, body clamped to Content-Length),
+  atomic listen socket and select()-based accept loop for reliable shutdown/wakeup.
+- McpBridge: sweep-line pruning (parts sorted by bbox_min_x) for alternate-footprint
+  geometry detection, reducing comparisons while preserving results.
+
+Included from MCP V1.4:
+- get_part exposes bbox_mm, position_mm and alternates (alternate_footprint /
+  alternate_unpopulated / alternate_candidate / overlap_candidate / same_side_overlap).
+- has_alternates in search_parts and highlighted parts.
+
+Included from MCP V1.3:
+- GenCAD COMPONENT -> DEVICE -> PART resolution, mfgcode uses PART description,
+  population assembled/no_assembled/unknown exposed in MCP.
+
+Included from MCP V1.2 and earlier:
+- Refdes prefix knowledge base (refdes_class/refdes_hint), tab padlock persistence,
+  Board Library cache actions, UTF-8 GCC 16.2.0 link fix.
