@@ -1,10 +1,10 @@
-# OpenBoardView-Library + `boardview-gpu-id`
+# OpenBoardView-MCP + `boardview-gpu-id`
 
 > **Origin Notice:** This project is a **modified fork** of the original [OpenBoardView](https://github.com/OpenBoardView/OpenBoardView) (MIT License, Copyright © 2016 Chloridite and contributors). It is not the official release and does not claim credit for the original viewer; all features listed below are extensions built on top of that foundation.
 
 A *boardview* viewer tailored for **electronics repair and AI-assisted diagnostics** (especially **AMD and NVIDIA GPUs**), combining an enhanced OpenBoardView build with a **local MCP server** and the specialized **`boardview-gpu-id`** skill.
 
-![AI component highlighting in OpenBoardView-Library](docs/ai-highlight-demo.jpg)
+![AI component highlighting in OpenBoardView-MCP](docs/ai-highlight-demo.jpg)
 
 ---
 
@@ -59,7 +59,7 @@ A *boardview* viewer tailored for **electronics repair and AI-assisted diagnosti
 
 ![Agent diagnostic response using OpenBoardView MCP](docs/workflow-agent.png)
 
-![OpenBoardView-Library highlighting the +0.75V_S5 / +1.8V_S5 / EN chain](docs/workflow-viewer.png)
+![OpenBoardView-MCP highlighting the +0.75V_S5 / +1.8V_S5 / EN chain](docs/workflow-viewer.png)
 
 ---
 
