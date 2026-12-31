@@ -59,7 +59,7 @@ A *boardview* viewer tailored for **electronics repair and AI-assisted diagnosti
 
 ![Agent diagnostic response using OpenBoardView MCP](docs/workflow-agent.png)
 
-![OpenBoardView-Library highlighting the +0.75V_S5 / +1.8V_S5 / EN chain](docs/workflow-viewer.jpg)
+![OpenBoardView-Library highlighting the +0.75V_S5 / +1.8V_S5 / EN chain](docs/workflow-viewer.png)
 
 ---
 
