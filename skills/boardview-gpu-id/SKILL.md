@@ -68,7 +68,9 @@ Objetivo: pasar de la selección actual a **"qué es + qué hace en esta placa"*
 - **Refdes partido con punto final (`PU8101.`, `U100.`):** en algunos `.cad`/GenCAD (especialmente ASUS), el sufijo `.` corresponde a pads térmicos/de potencia o la cara opuesta del mismo componente físico y puede devolver `small_nets: []`; quitar el `.` y consultar también el refdes base (`PU8101`).
 - **Nunca** pedir el tablero completo ni lanzar una llamada/comando separado por red.
 
-## 4. Formato de respuesta (español, directo)
+## 4. Formato de respuesta (idioma del usuario, directo)
+
+Responder siempre en el mismo idioma en que pregunte el usuario (p. ej. inglés si escribe en inglés, español si escribe en español).
 
 1. **Qué es:** refdes, tipo (y modelo si consta), encapsulado/pines.
 2. **Qué hace aquí:** entrada → salida → carga (o función lógica/interfaz), más EN/PGOOD si aplica.
