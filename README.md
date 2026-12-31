@@ -52,6 +52,17 @@ A *boardview* viewer tailored for **electronics repair and AI-assisted diagnosti
 
 ---
 
+## Example Workflow (Real GPU Diagnostic)
+
+1. **Ask a diagnostic question** — e.g. *"If I don't have PEX voltage on my GPU, what are the most likely culprits? Point them out on the schematic so I can take measurements."*
+2. The agent checks the live board via MCP, **catches the AMD vs. NVIDIA mismatch** (`PEX_VDD` is NVIDIA; on this **AMD RX 6600** the equivalent rail is **`+0.75V_S5`**), builds a measurement table, and **highlights the exact components and nets in the viewer** (`U400`/`L400` cyan, `U401`/`L401` amber, `R1021`/`R409` magenta).
+
+![Agent diagnostic response using OpenBoardView MCP](docs/workflow-agent.png)
+
+![OpenBoardView-Library highlighting the +0.75V_S5 / +1.8V_S5 / EN chain](docs/workflow-viewer.jpg)
+
+---
+
 ## How They Work Together: Viewer + MCP + `boardview-gpu-id`
 
 The **`boardview-gpu-id`** skill (included in [`skills/boardview-gpu-id/`](skills/boardview-gpu-id/)) teaches your AI agent (OpenCode, Antigravity, or any MCP-compatible client) to analyze GPUs **by circuit patterns**, not memorized reference designators:
